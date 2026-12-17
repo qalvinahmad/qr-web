@@ -59,7 +59,6 @@ npm run dev        # start the dev server at http://localhost:5173
 │   ├── index.css, styles/      # Tailwind layers and theme CSS variables
 │   ├── components/
 │   │   ├── barcode-format-select.tsx  # Barcode format picker (lazy-loaded)
-│   │   ├── theme-provider.tsx
 │   │   └── ui/                 # shadcn/ui components (button, card, select, slider, …)
 │   └── lib/
 │       ├── barcode.ts          # Barcode input validation + GS1 check digit

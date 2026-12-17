@@ -1,4 +1,3 @@
-import { ThemeProvider } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -208,272 +207,270 @@ function App() {
   };
 
   return (
-    <ThemeProvider defaultTheme="light" storageKey="ui-theme">
-      <main className="container mx-auto py-8 px-4">
-        <Card className="w-full max-w-4xl mx-auto">
-          <CardHeader>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <CardTitle><h1>QR Code &amp; Barcode Generator</h1></CardTitle>
-              <div className="flex gap-2">
-                <Button
-                  variant={codeType === 'qr' ? 'default' : 'secondary'}
-                  aria-pressed={codeType === 'qr'}
-                  onClick={() => setCodeType('qr')}
-                  className="flex items-center gap-2"
-                >
-                  <QrCode className="h-4 w-4" /> QR Code
-                </Button>
-                <Button
-                  variant={codeType === 'barcode' ? 'default' : 'secondary'}
-                  aria-pressed={codeType === 'barcode'}
-                  onClick={() => setCodeType('barcode')}
-                  className="flex items-center gap-2"
-                >
-                  <Barcode className="h-4 w-4" /> Barcode
-                </Button>
-              </div>
+    <main className="container mx-auto py-8 px-4">
+      <Card className="w-full max-w-4xl mx-auto">
+        <CardHeader>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <CardTitle><h1>QR Code &amp; Barcode Generator</h1></CardTitle>
+            <div className="flex gap-2">
+              <Button
+                variant={codeType === 'qr' ? 'default' : 'secondary'}
+                aria-pressed={codeType === 'qr'}
+                onClick={() => setCodeType('qr')}
+                className="flex items-center gap-2"
+              >
+                <QrCode className="h-4 w-4" /> QR Code
+              </Button>
+              <Button
+                variant={codeType === 'barcode' ? 'default' : 'secondary'}
+                aria-pressed={codeType === 'barcode'}
+                onClick={() => setCodeType('barcode')}
+                className="flex items-center gap-2"
+              >
+                <Barcode className="h-4 w-4" /> Barcode
+              </Button>
             </div>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-6">
-                <div className="space-y-2">
-                  <Label htmlFor="code-text">Text or URL</Label>
-                  <Input
-                    id="code-text"
-                    type="text"
-                    value={text}
-                    onChange={(e) => setText(e.target.value)}
-                    placeholder="Enter text or URL"
-                  />
-                </div>
-
-                {codeType === 'barcode' && (
-                  <div className="space-y-2">
-                    <Label htmlFor="barcode-format">Barcode Format</Label>
-                    <Suspense fallback={<div className="h-10 w-full rounded-md border border-input bg-background" />}>
-                      <BarcodeFormatSelect id="barcode-format" value={barcodeFormat} onChange={handleFormatChange} />
-                    </Suspense>
-                  </div>
-                )}
-
-                {codeType === 'qr' && (
-                  <div className="space-y-2">
-                    <Label id="corner-style-label">Corner Style</Label>
-                    <div className="flex gap-4" role="group" aria-labelledby="corner-style-label">
-                      <Button
-                        variant={cornerType === 'square' ? 'default' : 'outline'}
-                        aria-pressed={cornerType === 'square'}
-                        onClick={() => setCornerType('square')}
-                        className="flex-1"
-                      >
-                        Square
-                      </Button>
-                      <Button
-                        variant={cornerType === 'round' ? 'default' : 'outline'}
-                        aria-pressed={cornerType === 'round'}
-                        onClick={() => setCornerType('round')}
-                        className="flex-1"
-                      >
-                        Round
-                      </Button>
-                    </div>
-                  </div>
-                )}
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="code-color">Code Color</Label>
-                    <div className="rounded-md border border-input overflow-hidden">
-                      <Input
-                        type="color"
-                        id="code-color"
-                        value={qrColor}
-                        onChange={(e) => setQrColor(e.target.value)}
-                        className="w-full h-10 cursor-pointer border-0"
-                      />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="bg-color">Background</Label>
-                    <div className="rounded-md border border-input overflow-hidden">
-                      <Input
-                        type="color"
-                        id="bg-color"
-                        value={bgColor}
-                        onChange={(e) => setBgColor(e.target.value)}
-                        className="w-full h-10 cursor-pointer border-0"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {codeType === 'qr' && (
-                  <div className="grid gap-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <Label htmlFor="size">QR Code Size</Label>
-                        <span className="w-12 rounded-md border border-transparent px-2 py-0.5 text-right text-sm text-muted-foreground hover:border-border">
-                          {size}px
-                        </span>
-                      </div>
-                      <Slider
-                        id="size"
-                        aria-label="QR code size"
-                        max={400}
-                        min={100}
-                        step={1}
-                        value={[size]}
-                        onValueChange={(value) => setSize(value[0])}
-                        className="[&_[role=slider]]:h-4 [&_[role=slider]]:w-4"
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {codeType === 'qr' && (
-                  <div className="space-y-4">
-                    <div className="flex items-center space-x-2">
-                      <Checkbox
-                        id="include-logo"
-                        checked={includeImage}
-                        onCheckedChange={(checked) => setIncludeImage(checked as boolean)}
-                      />
-                      <Label htmlFor="include-logo">Include Logo</Label>
-                    </div>
-
-                    {includeImage && (
-                      <div className="space-y-4">
-                        <Button
-                          variant="outline"
-                          onClick={() => fileInputRef.current?.click()}
-                          className="w-full"
-                        >
-                          <Upload className="w-4 h-4 mr-2" /> Upload Image
-                        </Button>
-                        <Input
-                          ref={fileInputRef}
-                          type="file"
-                          accept="image/*"
-                          onChange={handleFileUpload}
-                          aria-label="Upload logo image"
-                          tabIndex={-1}
-                          className="hidden"
-                        />
-                        
-                        {!localImage && (
-                          <Input
-                            type="text"
-                            value={imageUrl}
-                            onChange={(e) => setImageUrl(e.target.value)}
-                            placeholder="Or enter image URL"
-                            aria-label="Logo image URL"
-                          />
-                        )}
-                        
-                        {localImage && (
-                          <div className="flex items-center gap-2">
-                            <img src={localImage} alt="Uploaded logo" className="w-10 h-10 object-cover rounded" />
-                            <Button
-                              variant="destructive"
-                              onClick={() => setLocalImage(null)}
-                              size="sm"
-                            >
-                              Remove
-                            </Button>
-                          </div>
-                        )}
-
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between">
-                            <Label htmlFor="logo-size">Logo Size</Label>
-                            <span className="w-12 rounded-md border border-transparent px-2 py-0.5 text-right text-sm text-muted-foreground hover:border-border">
-                              {imageSize}%
-                            </span>
-                          </div>
-                          <Slider
-                            id="logo-size"
-                            aria-label="Logo size"
-                            max={30}
-                            min={10}
-                            step={1}
-                            value={[imageSize]}
-                            onValueChange={(value) => setImageSize(value[0])}
-                            className="[&_[role=slider]]:h-4 [&_[role=slider]]:w-4"
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="code-text">Text or URL</Label>
+                <Input
+                  id="code-text"
+                  type="text"
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  placeholder="Enter text or URL"
+                />
               </div>
 
-              <Card className="flex min-w-0 flex-col items-center justify-center p-4 sm:p-6">
-                <div 
-                  ref={qrRef} 
-                  className="flex max-w-full items-center justify-center rounded-lg p-4"
-                  style={{ backgroundColor: bgColor }}
-                >
-                  {codeType === 'qr' ? (
-                    <QRCode
-                      value={text}
-                      size={size}
-                      fgColor={qrColor}
-                      bgColor={bgColor}
-                      level="H"
-                      imageSettings={includeImage ? {
-                        src: localImage || remoteLogoSrc,
-                        width: size * (imageSize / 100),
-                        height: size * (imageSize / 100),
-                        excavate: true,
-                      } : undefined}
-                      style={{
-                        width: size,
-                        maxWidth: '100%',
-                        height: 'auto',
-                        borderRadius: cornerType === 'round' ? '10px' : '0px',
-                      }}
+              {codeType === 'barcode' && (
+                <div className="space-y-2">
+                  <Label htmlFor="barcode-format">Barcode Format</Label>
+                  <Suspense fallback={<div className="h-10 w-full rounded-md border border-input bg-background" />}>
+                    <BarcodeFormatSelect id="barcode-format" value={barcodeFormat} onChange={handleFormatChange} />
+                  </Suspense>
+                </div>
+              )}
+
+              {codeType === 'qr' && (
+                <div className="space-y-2">
+                  <Label id="corner-style-label">Corner Style</Label>
+                  <div className="flex gap-4" role="group" aria-labelledby="corner-style-label">
+                    <Button
+                      variant={cornerType === 'square' ? 'default' : 'outline'}
+                      aria-pressed={cornerType === 'square'}
+                      onClick={() => setCornerType('square')}
+                      className="flex-1"
+                    >
+                      Square
+                    </Button>
+                    <Button
+                      variant={cornerType === 'round' ? 'default' : 'outline'}
+                      aria-pressed={cornerType === 'round'}
+                      onClick={() => setCornerType('round')}
+                      className="flex-1"
+                    >
+                      Round
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="code-color">Code Color</Label>
+                  <div className="rounded-md border border-input overflow-hidden">
+                    <Input
+                      type="color"
+                      id="code-color"
+                      value={qrColor}
+                      onChange={(e) => setQrColor(e.target.value)}
+                      className="w-full h-10 cursor-pointer border-0"
                     />
-                  ) : (
-                    <svg ref={barcodeRef} className={barcodeInput.ok ? 'h-auto max-w-full' : 'hidden'}></svg>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="bg-color">Background</Label>
+                  <div className="rounded-md border border-input overflow-hidden">
+                    <Input
+                      type="color"
+                      id="bg-color"
+                      value={bgColor}
+                      onChange={(e) => setBgColor(e.target.value)}
+                      className="w-full h-10 cursor-pointer border-0"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {codeType === 'qr' && (
+                <div className="grid gap-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="size">QR Code Size</Label>
+                      <span className="w-12 rounded-md border border-transparent px-2 py-0.5 text-right text-sm text-muted-foreground hover:border-border">
+                        {size}px
+                      </span>
+                    </div>
+                    <Slider
+                      id="size"
+                      aria-label="QR code size"
+                      max={400}
+                      min={100}
+                      step={1}
+                      value={[size]}
+                      onValueChange={(value) => setSize(value[0])}
+                      className="[&_[role=slider]]:h-4 [&_[role=slider]]:w-4"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {codeType === 'qr' && (
+                <div className="space-y-4">
+                  <div className="flex items-center space-x-2">
+                    <Checkbox
+                      id="include-logo"
+                      checked={includeImage}
+                      onCheckedChange={(checked) => setIncludeImage(checked as boolean)}
+                    />
+                    <Label htmlFor="include-logo">Include Logo</Label>
+                  </div>
+
+                  {includeImage && (
+                    <div className="space-y-4">
+                      <Button
+                        variant="outline"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="w-full"
+                      >
+                        <Upload className="w-4 h-4 mr-2" /> Upload Image
+                      </Button>
+                      <Input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/*"
+                        onChange={handleFileUpload}
+                        aria-label="Upload logo image"
+                        tabIndex={-1}
+                        className="hidden"
+                      />
+                      
+                      {!localImage && (
+                        <Input
+                          type="text"
+                          value={imageUrl}
+                          onChange={(e) => setImageUrl(e.target.value)}
+                          placeholder="Or enter image URL"
+                          aria-label="Logo image URL"
+                        />
+                      )}
+                      
+                      {localImage && (
+                        <div className="flex items-center gap-2">
+                          <img src={localImage} alt="Uploaded logo" className="w-10 h-10 object-cover rounded" />
+                          <Button
+                            variant="destructive"
+                            onClick={() => setLocalImage(null)}
+                            size="sm"
+                          >
+                            Remove
+                          </Button>
+                        </div>
+                      )}
+
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <Label htmlFor="logo-size">Logo Size</Label>
+                          <span className="w-12 rounded-md border border-transparent px-2 py-0.5 text-right text-sm text-muted-foreground hover:border-border">
+                            {imageSize}%
+                          </span>
+                        </div>
+                        <Slider
+                          id="logo-size"
+                          aria-label="Logo size"
+                          max={30}
+                          min={10}
+                          step={1}
+                          value={[imageSize]}
+                          onValueChange={(value) => setImageSize(value[0])}
+                          className="[&_[role=slider]]:h-4 [&_[role=slider]]:w-4"
+                        />
+                      </div>
+                    </div>
                   )}
                 </div>
-
-                {codeType === 'barcode' && !barcodeInput.ok && (
-                  <p role="alert" className="mt-4 text-sm text-destructive">{barcodeInput.error}</p>
-                )}
-
-                <div className="flex gap-2 mt-6">
-                  <Button
-                    variant="default"
-                    onClick={downloadCode}
-                    className="flex items-center gap-2"
-                  >
-                    <Download className="h-4 w-4" /> Download
-                  </Button>
-                  <Button
-                    variant="outline"
-                    onClick={copyToClipboard}
-                    className="flex items-center gap-2"
-                  >
-                    <Copy className="h-4 w-4" /> Copy
-                  </Button>
-                </div>
-
-                {status && (
-                  <p
-                    role={status.kind === 'error' ? 'alert' : 'status'}
-                    className={`mt-4 text-sm text-center ${status.kind === 'error' ? 'text-destructive' : 'text-muted-foreground'}`}
-                  >
-                    {status.message}
-                  </p>
-                )}
-              </Card>
+              )}
             </div>
-          </CardContent>
-        </Card>
-      </main>
-    </ThemeProvider>
+
+            <Card className="flex min-w-0 flex-col items-center justify-center p-4 sm:p-6">
+              <div 
+                ref={qrRef} 
+                className="flex max-w-full items-center justify-center rounded-lg p-4"
+                style={{ backgroundColor: bgColor }}
+              >
+                {codeType === 'qr' ? (
+                  <QRCode
+                    value={text}
+                    size={size}
+                    fgColor={qrColor}
+                    bgColor={bgColor}
+                    level="H"
+                    imageSettings={includeImage ? {
+                      src: localImage || remoteLogoSrc,
+                      width: size * (imageSize / 100),
+                      height: size * (imageSize / 100),
+                      excavate: true,
+                    } : undefined}
+                    style={{
+                      width: size,
+                      maxWidth: '100%',
+                      height: 'auto',
+                      borderRadius: cornerType === 'round' ? '10px' : '0px',
+                    }}
+                  />
+                ) : (
+                  <svg ref={barcodeRef} className={barcodeInput.ok ? 'h-auto max-w-full' : 'hidden'}></svg>
+                )}
+              </div>
+
+              {codeType === 'barcode' && !barcodeInput.ok && (
+                <p role="alert" className="mt-4 text-sm text-destructive">{barcodeInput.error}</p>
+              )}
+
+              <div className="flex gap-2 mt-6">
+                <Button
+                  variant="default"
+                  onClick={downloadCode}
+                  className="flex items-center gap-2"
+                >
+                  <Download className="h-4 w-4" /> Download
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={copyToClipboard}
+                  className="flex items-center gap-2"
+                >
+                  <Copy className="h-4 w-4" /> Copy
+                </Button>
+              </div>
+
+              {status && (
+                <p
+                  role={status.kind === 'error' ? 'alert' : 'status'}
+                  className={`mt-4 text-sm text-center ${status.kind === 'error' ? 'text-destructive' : 'text-muted-foreground'}`}
+                >
+                  {status.message}
+                </p>
+              )}
+            </Card>
+          </div>
+        </CardContent>
+      </Card>
+    </main>
   );
 }
 
