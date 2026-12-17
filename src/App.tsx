@@ -25,7 +25,7 @@ function App() {
   const [size, setSize] = useState(200);
   const [barcodeFormat, setBarcodeFormat] = useState<BarcodeFormat>('CODE128');
   const [includeImage, setIncludeImage] = useState(false);
-  const [imageUrl, setImageUrl] = useState('https://cdn.dribbble.com/userupload/42711073/file/original-6706d98dad1996e93e1a65d7ee785458.png?resize=752x&vertical=center');
+  const [imageUrl, setImageUrl] = useState('/logo.svg');
   const [imageSize, setImageSize] = useState(20); // percentage of QR code size
   const [cornerType, setCornerType] = useState<CornerType>('square');
   const [localImage, setLocalImage] = useState<string | null>(null);
