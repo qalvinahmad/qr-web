@@ -6,6 +6,17 @@ A small client-side web app for generating QR codes and 1D barcodes. Everything 
 
 **Live demo:** https://qr-web-nine.vercel.app
 
+<p align="center">
+  <img src="docs/showcase/promo.gif" alt="Walkthrough: typing a URL, changing colors and corner style, adding the logo, copying the QR code, then generating Code 128 and EAN-13 barcodes" width="800">
+</p>
+
+## Preview
+
+| | | |
+| :---: | :---: | :---: |
+| <img src="docs/showcase/previews/preview-1.png" alt="QR code with custom colors, round corners and center logo" width="280"><br>QR code with logo | <img src="docs/showcase/previews/preview-2.png" alt="QR code with custom foreground and background colors" width="280"><br>Custom colors &amp; corners | <img src="docs/showcase/previews/preview-3.png" alt="Code 128 barcode for an invoice number" width="280"><br>Code 128 barcode |
+| <img src="docs/showcase/previews/preview-4.png" alt="Barcode format picker showing Code 128, EAN-13, UPC and Code 39" width="280"><br>Barcode formats | <img src="docs/showcase/previews/preview-5.png" alt="EAN-13 barcode with automatically calculated check digit" width="280"><br>EAN-13 check digit | <img src="docs/showcase/previews/preview-6.png" alt="Inline validation error for an invalid EAN-13 input" width="280"><br>Input validation |
+
 ## Features
 
 - **QR codes** (error-correction level H) for any text or URL
@@ -20,6 +31,14 @@ A small client-side web app for generating QR codes and 1D barcodes. Everything 
 - Responsive layout (works down to 320 px wide) with labelled, keyboard-accessible controls
 
 > Logos loaded from a URL can only be exported/copied if the image host allows cross-origin (CORS) access. Otherwise the app shows a message asking you to upload the file instead.
+
+## Screenshots
+
+| Desktop | | Mobile (390 px) | | |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/showcase/screenshots/01-qr-generator.png" alt="Default QR code view on desktop" width="260"> | <img src="docs/showcase/screenshots/04-qr-copied.png" alt="QR code copied to the clipboard with a confirmation message" width="260"> | <img src="docs/showcase/screenshots/09-mobile-qr.png" alt="QR code generator on a phone" width="140"> | <img src="docs/showcase/screenshots/10-mobile-qr-logo-preview.png" alt="QR code with logo on a phone" width="140"> | <img src="docs/showcase/screenshots/11-mobile-barcode.png" alt="Code 128 barcode on a phone" width="140"> |
+
+Screenshots and the walkthrough were captured from the production build (`npm run build` + `vite preview`) with fictional sample data. Full-resolution images and an MP4 version of the walkthrough are in the [showcase folder on Google Drive](https://drive.google.com/drive/folders/1y5v1InW-rUiuK_cmsBttDhfraaBUpnhc).
 
 ## Tech stack
 
@@ -51,6 +70,7 @@ npm run dev        # start the dev server at http://localhost:5173
 ## Project structure
 
 ```
+├── docs/showcase/              # Walkthrough GIF, preview images and screenshots for this README
 ├── index.html                  # HTML entry with SEO / Open Graph meta tags
 ├── public/                     # favicon.svg, default QR logo (logo.svg), robots.txt
 ├── src/
