@@ -4,7 +4,7 @@
 
 A small client-side web app for generating QR codes and 1D barcodes. Everything runs in the browser — no backend, no data is sent anywhere (except fetching a logo image if you enter a logo URL).
 
-**Live demo:** https://qr-web-nine.vercel.app
+**Live demo:** https://qalvinahmad.github.io/qr-web/
 
 <p align="center">
   <img src="docs/showcase/promo.gif" alt="Walkthrough: typing a URL, changing colors and corner style, adding the logo, copying the QR code, then generating Code 128 and EAN-13 barcodes" width="800">
@@ -91,7 +91,7 @@ npm run dev        # start the dev server at http://localhost:5173
 
 ## Deployment
 
-The app is a static site deployed on [Vercel](https://vercel.com): framework preset **Vite**, build command `npm run build`, output directory `dist`. `vercel.json` adds security headers (Content-Security-Policy, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy) and long-term caching for hashed assets. Any static host that serves `dist/` will work.
+The app is a static site on [GitHub Pages](https://pages.github.com). `.github/workflows/pages.yml` tests, builds and deploys every push to `main`. GitHub Pages cannot set response headers. On [Vercel](https://vercel.com), `vercel.json` adds security headers (Content-Security-Policy, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy) and long-term caching for hashed assets. Any static host that serves `dist/` will work.
 
 ## License
 
