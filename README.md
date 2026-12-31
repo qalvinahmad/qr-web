@@ -93,6 +93,20 @@ npm run dev        # start the dev server at http://localhost:5173
 
 The app is a static site deployed on [Vercel](https://vercel.com): framework preset **Vite**, build command `npm run build`, output directory `dist`. `vercel.json` adds security headers (Content-Security-Policy, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy) and long-term caching for hashed assets. Any static host that serves `dist/` will work.
 
+## How it works
+
+1. You type a text or a link. Everything after that happens in your browser.
+2. For a QR code, the content is drawn on a canvas with the highest error correction, so the code can still be read with a logo in the middle.
+3. For a barcode, the input is checked for the chosen format first. For EAN-13 and UPC-A, the check digit is calculated or verified. The barcode is then drawn as SVG.
+4. Download saves the canvas as PNG or the barcode as SVG. Copy puts a PNG on the clipboard.
+
+The only outside request is for a logo, when you enter its address.
+
+## Documentation
+
+- [Documentation](docs/README.md): features, platforms and how to try it
+- [Changelog](CHANGELOG.md): what changed and when
+
 ## License
 
 [MIT](LICENSE) © 2026 Alvin Ahmad (qalvinahmad)
