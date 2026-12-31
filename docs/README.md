@@ -11,7 +11,7 @@ QR generator is a small client-side web app for making QR codes and 1D barcodes.
 
 ## Try it
 
-- Open the [live demo](https://qr-web-nine.vercel.app) in a browser.
+- Open the [live demo](https://qalvinahmad.github.io/qr-web/) in a browser.
 - To install it yourself, follow the steps in the [README](../README.md).
 - Watch the [promo video](https://drive.google.com/file/d/19sjTtfmv4UYLV4rVL1WbClOUXMcvBzPE/view).
 - See the screenshots in the [README](../README.md).
